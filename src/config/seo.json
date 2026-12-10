@@ -201,8 +201,8 @@
       ]
     },
     "/collective": {
-      "title": "The Greenfire Collective roster | Arts, Tech and Health",
-      "description": "Meet the Greenfire Collective: artists, performers and musicians, builders and AI makers, healers, guides and growers.",
+      "title": "The Greenfire Collective roster | Arts, Tech, Health and The Land",
+      "description": "Meet the Greenfire Collective: artists, performers and musicians, builders and AI makers, healers, guides and growers, and the land owners and stewards who host us.",
       "h1": "The Collective"
     },
     "/collective/arts": {
@@ -219,6 +219,11 @@
       "title": "Health roster | Greenfire Collective",
       "description": "Healers, guides and growers in the Greenfire Collective. Open a profile to see their work and reach them.",
       "h1": "Health roster"
+    },
+    "/collective/land": {
+      "title": "The Land | Greenfire Collective",
+      "description": "Land owners, land stewards and managers, retreat centers and farms in the Greenfire Collective. Host retreats, hackathons and residencies with us.",
+      "h1": "The Land roster"
     }
   },
   "noindex": [

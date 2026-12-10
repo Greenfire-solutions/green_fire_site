@@ -6,7 +6,13 @@ import shape from '../data/collective.json';
    server keeps (/api/onboard?form=roster). */
 
 export type PillarId = 'arts' | 'tech' | 'health';
+/** What a person can join and be listed under: the three pillars, plus The Land
+    (land owners, stewards, retreat centers, land to share). */
+export type GroupId = PillarId | 'land';
 export type Pillar = (typeof shape.pillars)[number] & { id: PillarId };
+export type Group = { id: GroupId; name: string; color: string; line: string; roster_title: string; crafts: string[] };
+/** The land a member brings. Only a region is ever asked for, never an address. */
+export type LandInfo = { place?: string; region: string; size?: string; hosts?: string[]; about?: string };
 export type Profile = {
   id: string;
   name: string;
@@ -18,12 +24,15 @@ export type Profile = {
   where: string;
   links: { label: string; url: string }[];
   photo: string;
+  land?: LandInfo;
 };
 
 export const COLLECTIVE = shape;
 export const PILLARS = shape.pillars as Pillar[];
 export const LAND = shape.land;
-export const pillarById = (id: string) => PILLARS.find((p) => p.id === id);
+const LAND_GROUP: Group = { id: 'land', name: LAND.name, color: LAND.color, line: LAND.member_line, roster_title: LAND.roster_title, crafts: LAND.crafts };
+export const GROUPS: Group[] = [...(PILLARS as Group[]), LAND_GROUP];
+export const pillarById = (id: string): Group | undefined => GROUPS.find((p) => p.id === id);
 export const colorOf = (id: string) => pillarById(id)?.color || LAND.color;
 
 /** hex + alpha, for glows and tints drawn from a pillar's colour. */

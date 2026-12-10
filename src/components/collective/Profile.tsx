@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { ExternalLink, MapPin, X } from 'lucide-react';
-import { colorOf, initials, pillarById, tint, type Profile } from '../../lib/collective';
+import { ExternalLink, MapPin, Trees, X } from 'lucide-react';
+import { LAND, colorOf, initials, pillarById, tint, type Profile } from '../../lib/collective';
+
+const landLine = (p: Profile) => (p.land ? [p.land.place, p.land.region, p.land.size].filter(Boolean).join(' · ') : '');
 
 /* A member's card on the roster, and the full profile that opens from it.
    The card follows the pointer with a soft light in the member's pillar
@@ -68,13 +70,18 @@ export function ProfileCard({ p, onOpen }: { p: Profile; onOpen: (p: Profile) =>
         </span>
       </span>
       {p.headline && <span className="relative mt-4 block text-sm leading-relaxed text-stone-300">{p.headline}</span>}
+      {p.land && (
+        <span className="relative mt-3 flex items-start gap-1.5 text-xs" style={{ color: LAND.color }}>
+          <Trees className="mt-px h-3.5 w-3.5 shrink-0" /><span className="text-stone-300">{landLine(p)}</span>
+        </span>
+      )}
       <span className="relative mt-4 flex flex-wrap gap-1.5">
         {p.crafts.slice(0, 4).map((cr) => (
           <span key={cr} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-stone-300">{cr}</span>
         ))}
         {p.crafts.length > 4 && <span className="px-1 py-1 text-[11px] text-stone-500">+{p.crafts.length - 4}</span>}
       </span>
-      <span className="relative mt-auto flex items-center gap-2 pt-5">
+      <span className="relative mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-5">
         {p.pillars.map((id) => (
           <span key={id} className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest" style={{ color: colorOf(id) }}>
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: colorOf(id), boxShadow: `0 0 8px ${colorOf(id)}` }} />
@@ -128,6 +135,21 @@ export function ProfileSheet({ p, onClose }: { p: Profile | null; onClose: () =>
             {p.where && <span className="flex items-center gap-1 text-sm text-stone-400"><MapPin className="h-4 w-4" />{p.where}</span>}
           </div>
           {p.bio && <p className="mt-6 whitespace-pre-line leading-relaxed text-stone-300">{p.bio}</p>}
+          {p.land && (
+            <div className="mt-8 rounded-2xl border p-5" style={{ borderColor: tint(LAND.color, 0.3), background: tint(LAND.color, 0.05) }}>
+              <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: LAND.color }}><Trees className="h-4 w-4" /> The land</h3>
+              <p className="mt-2 text-lg font-semibold text-white">{p.land.place || p.land.region}</p>
+              <p className="text-sm text-stone-400">{[p.land.place ? p.land.region : '', p.land.size].filter(Boolean).join(' · ')}</p>
+              {!!p.land.hosts?.length && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="py-1 text-xs text-stone-500">Can host:</span>
+                  {p.land.hosts.map((h) => (
+                    <span key={h} className="rounded-full px-2.5 py-1 text-xs text-stone-200" style={{ background: tint(LAND.color, 0.12), boxShadow: `inset 0 0 0 1px ${tint(LAND.color, 0.35)}` }}>{h}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
           {p.crafts.length > 0 && (
             <>
               <h3 className="mt-8 text-[11px] font-bold uppercase tracking-[0.2em] text-stone-500">What they do</h3>

@@ -8,6 +8,7 @@ export const ROUTES = {
   arts: '/collective/arts',
   techRoster: '/collective/tech',
   health: '/collective/health',
+  land: '/collective/land',
   /** The AI-first home of 2026-11-18, kept whole. */
   hire: '/hire',
   howItWorks: '/how-it-works',
@@ -81,6 +82,7 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
       { path: ROUTES.arts, label: 'Arts', note: 'Artists, performers and musicians' },
       { path: ROUTES.techRoster, label: 'Tech', note: 'Builders, coders and AI makers' },
       { path: ROUTES.health, label: 'Health', note: 'Healers, guides and growers' },
+      { path: ROUTES.land, label: 'The Land', note: 'Land owners, stewards and retreat hosts' },
       { path: ROUTES.collective, label: 'Everyone', note: 'The whole roster' },
       { path: ROUTES.join, label: 'Join the Collective', note: 'Free, four short steps' },
     ],

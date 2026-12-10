@@ -5,7 +5,8 @@ import { LAND, PILLARS, tint, type PillarId } from '../../lib/collective';
 
 /* Jordan's sketch as a living map: Arts, Tech and Health around The Land
    (Media is part of Arts since 2026-12-10). Light runs along the lines into the centre. Pointing at a
-   pillar (or waiting: it turns by itself) opens its crafts beside the map. */
+   pillar (or waiting: it turns by itself) opens its crafts beside the map. The Land's panel leads to its
+   own roster (land owners, stewards, retreat centers). */
 
 const W = 1000;
 const H = 820;
@@ -48,7 +49,7 @@ export function Constellation() {
   const active = PILLARS.find((p) => p.id === focus);
   const panel =
     focus === 'land'
-      ? { name: LAND.name, color: LAND.color, line: LAND.line, chips: LAND.gatherings.map((g) => g.name), to: '#gatherings', cta: 'See the gatherings' }
+      ? { name: LAND.name, color: LAND.color, line: `${LAND.line} Land owners, stewards and retreat centers join here too.`, chips: LAND.gatherings.map((g) => g.name), to: '/collective/land', cta: 'Meet the land and its stewards' }
       : { name: active!.name, color: active!.color, line: active!.line, chips: active!.crafts, to: `/collective/${active!.id}`, cta: `Meet the ${active!.name} roster` };
 
   return (

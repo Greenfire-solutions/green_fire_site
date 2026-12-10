@@ -139,6 +139,8 @@ export const readAudience = (limit = 5000) => readSealed(AUDIENCE_PREFIX, limit)
 export type PublicProfile = {
   id: string; name: string; pillars: string[]; crafts: string[]; headline: string; bio: string;
   where: string; links: { label: string; url: string }[]; photo: string; at: string; offer?: string;
+  /** Only for members of The Land: a region, never an address. */
+  land?: { place: string; region: string; size: string; hosts: string[] };
 };
 const ROSTER_KEY = 'collective/roster.json';
 const PENDING_PREFIX = 'collective/pending/';

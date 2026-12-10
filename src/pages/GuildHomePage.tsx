@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Flame, Sparkles, Tent, Wrench, Users } from 'lucide-react';
+import { ArrowRight, Flame, Sparkles, Tent, Trees, Wrench, Users } from 'lucide-react';
 import offers from '../data/startOffers.json';
 import { NAV_GROUPS, ROUTES, isStaticPath } from '../lib/routes';
 import { COLLECTIVE, LAND, PILLARS, colorOf, tint, useRoster, type Profile } from '../lib/collective';
@@ -131,6 +131,19 @@ export function GuildHomePage() {
                 </div>
               </article>
             ))}
+          </div>
+          <div className="mt-8 flex flex-col gap-6 rounded-[2rem] border p-7 md:flex-row md:items-center md:justify-between md:p-9" style={{ borderColor: tint(LAND.color, 0.35), background: `linear-gradient(120deg, ${tint(LAND.color, 0.12)}, transparent 70%)` }}>
+            <div className="flex items-start gap-4">
+              <Trees className="mt-1 h-8 w-8 shrink-0" style={{ color: LAND.color }} />
+              <div>
+                <h3 className="text-2xl font-semibold text-white">Have land, or care for some?</h3>
+                <p className="mt-2 max-w-2xl text-stone-400">Land owners with land to share, land stewards and managers, retreat centers and farms join the Collective too, and are listed under The Land. Host a retreat, a hackathon or a residency with us.</p>
+              </div>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link to="/collective/land" className="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/5">The Land roster</Link>
+              <Link to="/collective/land#join" className="rounded-xl px-4 py-2.5 text-sm font-bold text-neutral-950" style={{ background: LAND.color }}>Join with your land</Link>
+            </div>
           </div>
         </div>
       </section>

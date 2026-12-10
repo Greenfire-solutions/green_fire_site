@@ -1,5 +1,5 @@
 {
-  "_comment": "The one home for the Greenfire Collective's shape (Jordan's sketch, 2026-12-10): three pillars (Arts, Tech, Health) meeting on The Land at the centre. Media (film, social media, photography) is part of Arts since 2026-12-10, Jordan's call. The site's pages, the join form and the server's checks (api/onboard.ts) all read this file, so a craft added here shows up everywhere at once. `founders` are real people shown on the roster before anyone signs up; members who choose to be public come from the server after Jordan approves them.",
+  "_comment": "The one home for the Greenfire Collective's shape (Jordan's sketch, 2026-12-10): three pillars (Arts, Tech, Health) meeting on The Land at the centre. Since 2026-12-10 The Land is also a group people join and are listed under (land owners, stewards, retreat centers, land to share), with its own crafts and land questions. Media (film, social media, photography) is part of Arts since 2026-12-10, Jordan's call. The site's pages, the join form and the server's checks (api/onboard.ts) all read this file, so a craft added here shows up everywhere at once. `founders` are real people shown on the roster before anyone signs up; members who choose to be public come from the server after Jordan approves them.",
   "name": "Greenfire",
   "kicker": "Incubator and Artisan Guild",
   "tagline": "Expand the human. Tune the tech.",
@@ -68,6 +68,36 @@
     "name": "The Land",
     "color": "#4FA3C7",
     "line": "Where the three meet: the collective, incubators, retreats and hackathons, on real land.",
+    "member_line": "Land owners, land stewards and managers, retreat centers, farms and anyone with land to share with the Collective.",
+    "roster_title": "Land owners, stewards and retreat hosts",
+    "crafts": [
+      "Land to share",
+      "Land owner",
+      "Land steward or manager",
+      "Retreat center",
+      "Farm or homestead",
+      "Event venue",
+      "Permaculture and regenerative",
+      "Natural building",
+      "Water and soil"
+    ],
+    "sizes": [
+      "Under 5 acres",
+      "5 to 20 acres",
+      "20 to 100 acres",
+      "100 to 500 acres",
+      "Over 500 acres"
+    ],
+    "hosts": [
+      "Retreats",
+      "Hackathons",
+      "Residencies",
+      "Shows and events",
+      "Workshops and classes",
+      "Camping",
+      "Garden and farm days",
+      "Long stays"
+    ],
     "gatherings": [
       {
         "name": "Retreats",

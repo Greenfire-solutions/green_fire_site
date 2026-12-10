@@ -1,16 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, ImagePlus, Lock, Sparkles } from 'lucide-react';
-import { PILLARS, colorOf, tint, type PillarId, type Profile } from '../../lib/collective';
+import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, ImagePlus, Lock, Sparkles, Trees } from 'lucide-react';
+import { GROUPS, LAND, colorOf, tint, type GroupId, type Profile } from '../../lib/collective';
 import { inputClass, textareaClass } from '../ui';
 import { ProfileCard } from './Profile';
 
-/* The Collective onboarding (/join). Every person is sorted into Arts, Tech
-   and Health from the first tap, so the roster, the retreats and the events
+/* The Collective onboarding (/join). Every person is sorted into Arts, Tech,
+   Health or The Land from the first tap, so the roster, the retreats and the events
    can be organised around them. Step four is the choice that matters most:
    public (a profile on the roster, after Jordan approves it) or private (we
    keep their details, nobody else sees them). The card they will get is drawn
    live beside the form as they type.
+
+   The Land (since 2026-12-10, Jordan's ask) is for people who bring land:
+   owners with land to share, stewards and managers, retreat centers, farms.
+   Picking it adds a few land questions. Only a region is asked for, never an
+   address, so a public card can say "Hill Country, Texas" and nothing more.
 
    Sent to /api/onboard with form=collective (api/_lib/collective.ts). A
    half-finished form is kept in this browser so a reload loses nothing. */
@@ -19,8 +24,10 @@ const GIVE = ['Teach a class', 'Perform or show work', 'Build tools', 'Host a ga
 const STEPS = ['Your pillar', 'What you do', 'About you', 'Your profile'];
 const KEY = 'gf-collective-join-v1';
 
+type LandState = { place: string; region: string; size: string; hosts: string[]; about: string };
 type State = {
-  pillars: PillarId[];
+  pillars: GroupId[];
+  land: LandState;
   business: boolean;
   crafts: string[];
   name: string; email: string; city: string; state: string; country: string;
@@ -32,7 +39,7 @@ type State = {
 };
 
 const EMPTY: State = {
-  pillars: [], business: false, crafts: [], name: '', email: '', city: '', state: '', country: '',
+  pillars: [], land: { place: '', region: '', size: '', hosts: [], about: '' }, business: false, crafts: [], name: '', email: '', city: '', state: '', country: '',
   make: '', need: '', give: [], public: null, display_name: '', headline: '', bio: '',
   links: [{ label: 'Website', url: '' }, { label: 'Instagram', url: '' }, { label: 'Music or portfolio', url: '' }],
   photo: '',
@@ -57,13 +64,13 @@ function shrink(file: File): Promise<string> {
   });
 }
 
-export function JoinWizard({ startPillar }: { startPillar?: PillarId }) {
+export function JoinWizard({ startPillar }: { startPillar?: GroupId }) {
   const [s, setS] = useState<State>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (saved) {
-        const pillars: PillarId[] = startPillar && !saved.pillars?.includes(startPillar) ? [...(saved.pillars || []), startPillar] : saved.pillars || [];
-        return { ...EMPTY, ...saved, pillars, photo: '' };
+        const pillars: GroupId[] = startPillar && !saved.pillars?.includes(startPillar) ? [...(saved.pillars || []), startPillar] : saved.pillars || [];
+        return { ...EMPTY, ...saved, land: { ...EMPTY.land, ...(saved.land || {}) }, pillars, photo: '' };
       }
     } catch { /* fresh start */ }
     return startPillar ? { ...EMPTY, pillars: [startPillar] } : EMPTY;
@@ -88,7 +95,14 @@ export function JoinWizard({ startPillar }: { startPillar?: PillarId }) {
   };
   const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
-  const shownPillars = PILLARS.filter((p) => s.pillars.includes(p.id));
+  const shownPillars = GROUPS.filter((p) => s.pillars.includes(p.id));
+  const hasLand = s.pillars.includes('land');
+  /* Built from the latest state, never this render's copy, so two quick taps
+     (a size, then a host) cannot overwrite each other. */
+  const setLand = (patch: (l: LandState) => Partial<LandState>) => {
+    touched.current = true;
+    setS((x) => ({ ...x, land: { ...x.land, ...patch(x.land) } }));
+  };
   const preview: Profile = useMemo(() => ({
     id: 'preview',
     name: s.display_name || s.name || 'Your name',
@@ -99,10 +113,12 @@ export function JoinWizard({ startPillar }: { startPillar?: PillarId }) {
     where: [s.city, s.state, s.country].filter(Boolean).join(', '),
     links: [],
     photo: s.photo,
-  }), [s]);
+    land: hasLand && s.land.region.trim() ? { place: s.land.place, region: s.land.region, size: s.land.size, hosts: s.land.hosts } : undefined,
+  }), [s, hasLand]);
 
   const check = (): string => {
-    if (step === 0 && !s.pillars.length && !s.business) return 'Pick at least one: Arts, Tech or Health.';
+    if (step === 0 && !s.pillars.length && !s.business) return 'Pick at least one: Arts, Tech, Health or The Land.';
+    if (step === 1 && hasLand && !s.land.region.trim()) return 'Tell us roughly where the land is. A region is enough.';
     if (step === 2) {
       if (!s.name.trim()) return 'Please add your name.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim())) return 'Please check your email address.';
@@ -129,7 +145,7 @@ export function JoinWizard({ startPillar }: { startPillar?: PillarId }) {
       const r = await fetch('/api/onboard', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ form: 'collective', ...s, links: s.public ? s.links : [], photo: s.public ? s.photo : '' }),
+        body: JSON.stringify({ form: 'collective', ...s, land: hasLand ? s.land : null, links: s.public ? s.links : [], photo: s.public ? s.photo : '' }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || 'That did not go through.');
@@ -181,8 +197,8 @@ export function JoinWizard({ startPillar }: { startPillar?: PillarId }) {
             <>
               <h3 className="text-2xl font-semibold text-white">Where do you fit?</h3>
               <p className="mt-2 text-sm text-stone-400">Pick one or more. This is how we organise the roster, the retreats and the events.</p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                {PILLARS.map((p) => {
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {GROUPS.map((p) => {
                   const on = s.pillars.includes(p.id);
                   return (
                     <button
@@ -223,7 +239,7 @@ export function JoinWizard({ startPillar }: { startPillar?: PillarId }) {
             <>
               <h3 className="text-2xl font-semibold text-white">What do you do?</h3>
               <p className="mt-2 text-sm text-stone-400">Tap everything that fits. People find each other on the roster by these.</p>
-              {[...shownPillars, ...(shownPillars.length ? [] : PILLARS)].map((p) => (
+              {[...shownPillars, ...(shownPillars.length ? [] : GROUPS)].map((p) => (
                 <div key={p.id} className="mt-6">
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: p.color }}>{p.name}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -245,6 +261,45 @@ export function JoinWizard({ startPillar }: { startPillar?: PillarId }) {
                   </div>
                 </div>
               ))}
+              {hasLand && (
+                <div className="gf-rise mt-8 rounded-2xl border p-5" style={{ borderColor: tint(LAND.color, 0.35), background: tint(LAND.color, 0.05) }}>
+                  <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: LAND.color }}><Trees className="h-4 w-4" /> Your land</p>
+                  <p className="mt-2 text-sm text-stone-400">So we can plan retreats, hackathons and gatherings with you. We never ask for or show an address.</p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    <label className="block text-sm text-stone-300">Name of the land or place <span className="text-stone-500">(optional)</span>
+                      <input className={`${inputClass} mt-1`} placeholder="Cedar Creek Ranch" value={s.land.place} onChange={(e) => setLand(() => ({ place: e.target.value }))} />
+                    </label>
+                    <label className="block text-sm text-stone-300">Where is it? <span className="text-stone-500">(region only)</span>
+                      <input className={`${inputClass} mt-1`} placeholder="Hill Country, Texas" value={s.land.region} onChange={(e) => setLand(() => ({ region: e.target.value }))} />
+                    </label>
+                  </div>
+                  <p className="mt-5 text-sm text-stone-300">About how big?</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {LAND.sizes.map((z) => {
+                      const on = s.land.size === z;
+                      return (
+                        <button key={z} type="button" aria-pressed={on} onClick={() => setLand(() => ({ size: on ? '' : z }))} className="rounded-full border px-3.5 py-2 text-sm transition-colors" style={on ? { borderColor: LAND.color, background: tint(LAND.color, 0.16), color: 'white' } : { borderColor: 'rgba(255,255,255,0.1)', color: '#d6d3d1' }}>
+                          {z}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-5 text-sm text-stone-300">What could it host?</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {LAND.hosts.map((h) => {
+                      const on = s.land.hosts.includes(h);
+                      return (
+                        <button key={h} type="button" aria-pressed={on} onClick={() => setLand((l) => ({ hosts: toggle(l.hosts, h) }))} className="rounded-full border px-3.5 py-2 text-sm transition-colors" style={on ? { borderColor: LAND.color, background: tint(LAND.color, 0.16), color: 'white' } : { borderColor: 'rgba(255,255,255,0.1)', color: '#d6d3d1' }}>
+                          {h}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <label className="mt-5 block text-sm text-stone-300">Tell us about the land <span className="text-stone-500">(optional: water, buildings, kitchen, power, how many people it can hold)</span>
+                    <textarea className={`${textareaClass} mt-1`} rows={3} maxLength={1500} value={s.land.about} onChange={(e) => setLand(() => ({ about: e.target.value }))} />
+                  </label>
+                </div>
+              )}
             </>
           )}
 

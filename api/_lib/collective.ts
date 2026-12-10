@@ -15,9 +15,16 @@ import { notify } from './notify.js';
    with only what they chose to show goes to collective/pending/ and waits
    for Jordan's yes in the operator.
 
+   The Land is a fourth group people join (land owners, stewards, retreat
+   centers, land to share). Picking it asks where the land is (a region only,
+   never an address), its size and what it could host; the region, place name,
+   size and hosting go on a public card, the longer note about the land stays
+   private in the intake.
+
    GET form=roster: the approved profiles, cached for a minute. */
 
-type Shape = { pillars: { id: string; crafts: string[] }[] };
+type Group = { id: string; crafts: string[] };
+type Shape = { pillars: Group[]; land?: Group & { sizes?: string[]; hosts?: string[] } };
 function shape(): Shape {
   try {
     return JSON.parse(readFileSync(join(process.cwd(), 'src/data/collective.json'), 'utf8')) as Shape;
@@ -59,12 +66,28 @@ export async function joinCollective(b: Record<string, unknown>, res: VercelResp
   if (!name) return res.status(400).json({ error: 'Please add your name.' });
   if (!EMAIL.test(email)) return res.status(400).json({ error: 'Please check your email address.' });
 
-  const pillarIds = s.pillars.map((p) => p.id);
-  const pillars = list(b.pillars).filter((p) => pillarIds.includes(p));
-  const allCrafts = s.pillars.flatMap((p) => p.crafts);
+  const groups: Group[] = s.land?.crafts ? [...s.pillars, s.land] : s.pillars;
+  const pillarIds = groups.map((p) => p.id);
+  const pillars = [...new Set(list(b.pillars).filter((p) => pillarIds.includes(p)))];
+  const allCrafts = groups.flatMap((p) => p.crafts);
   const crafts = [...new Set(list(b.crafts).filter((c) => allCrafts.includes(c)))];
   const business = b.business === true;
-  if (!pillars.length && !business) return res.status(400).json({ error: 'Please pick Arts, Tech or Health (or more than one).' });
+  if (!pillars.length && !business) return res.status(400).json({ error: 'Please pick Arts, Tech, Health or The Land (or more than one).' });
+
+  let land: { place: string; region: string; size: string; hosts: string[]; about: string } | null = null;
+  if (pillars.includes('land')) {
+    const l = (b.land || {}) as Record<string, unknown>;
+    const sizes = s.land?.sizes || [];
+    const hostList = s.land?.hosts || [];
+    land = {
+      place: line(l.place, 100),
+      region: line(l.region, 100),
+      size: sizes.includes(String(l.size)) ? String(l.size) : '',
+      hosts: [...new Set(list(l.hosts).filter((h) => hostList.includes(h)))],
+      about: text(l.about, 1500),
+    };
+    if (!land.region) return res.status(400).json({ error: 'Please tell us roughly where the land is. A region is enough.' });
+  }
 
   const city = line(b.city, 80);
   const state = line(b.state, 80);
@@ -104,6 +127,7 @@ export async function joinCollective(b: Record<string, unknown>, res: VercelResp
       where: [city, state, country].filter(Boolean).join(', '),
       links,
       photo,
+      ...(land ? { land: { place: land.place, region: land.region, size: land.size, hosts: land.hosts } } : {}),
       at: new Date().toISOString(),
     };
   }
@@ -118,6 +142,11 @@ export async function joinCollective(b: Record<string, unknown>, res: VercelResp
     { id: 'make', label: 'What I make or do', value: make },
     { id: 'need', label: 'What I would love help with', value: need },
     { id: 'give', label: 'I can give the Collective', value: give.join(', ') },
+    { id: 'land_place', label: 'Name of the land', value: land?.place || '' },
+    { id: 'land_region', label: 'Where the land is', value: land?.region || '' },
+    { id: 'land_size', label: 'Size of the land', value: land?.size || '' },
+    { id: 'land_hosts', label: 'The land could host', value: land?.hosts.join(', ') || '' },
+    { id: 'land_about', label: 'About the land', value: land?.about || '' },
     { id: 'public', label: 'Show me on the public roster', value: pub ? 'Yes' : 'No, keep me private' },
     { id: 'profile_id', label: 'Roster profile', value: profile ? id : '' },
   ].filter((a) => a.value);
@@ -136,6 +165,8 @@ export async function joinCollective(b: Record<string, unknown>, res: VercelResp
       make ? `Makes: ${make.slice(0, 400)}` : '',
       need ? `Wants help with: ${need.slice(0, 400)}` : '',
       give.length ? `Can give: ${give.join(', ')}` : '',
+      land ? `Land: ${[land.place, land.region, land.size].filter(Boolean).join(', ')}${land.hosts.length ? `; could host ${land.hosts.join(', ')}` : ''}` : '',
+      land?.about ? `About the land: ${land.about.slice(0, 600)}` : '',
       '',
       pub ? 'They want to be on the public roster. Approve or hide their profile in the operator (Everyone, their card).' : 'They chose to stay private.',
     ].filter((x) => x !== '').join('\n')).catch(() => undefined);

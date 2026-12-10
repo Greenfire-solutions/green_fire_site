@@ -1,23 +1,30 @@
-import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowRight, Search, Sparkles } from 'lucide-react';
-import { LAND, PILLARS, pillarById, tint, useRoster, type PillarId, type Profile } from '../lib/collective';
+import { GROUPS, LAND, PILLARS, pillarById, tint, useRoster, type GroupId, type Profile } from '../lib/collective';
 import { ProfileCard, ProfileSheet } from '../components/collective/Profile';
 import { JoinWizard } from '../components/collective/JoinWizard';
 
-/* /collective and /collective/arts|tech|health: the public roster. Members
+/* /collective and /collective/arts|tech|health|land: the public roster. Members
    show here only if they chose to be public and Jordan approved them. Filter
    by pillar (the tabs) and by craft (the chips), or search a name. */
 
 export function RosterPage() {
   const { pillar } = useParams();
-  const active = pillarById(pillar || '') ? (pillar as PillarId) : null;
+  const active = pillarById(pillar || '') ? (pillar as GroupId) : null;
   const P = active ? pillarById(active)! : null;
   const { profiles, loading } = useRoster();
   const [craft, setCraft] = useState('');
   const [q, setQ] = useState('');
   const [open, setOpen] = useState<Profile | null>(null);
   const color = P?.color || LAND.color;
+  const { hash } = useLocation();
+  /* "Join with your land" links straight to the form: /collective/land#join */
+  useEffect(() => {
+    if (hash !== '#join') return;
+    const t = window.setTimeout(() => document.getElementById('join')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    return () => window.clearTimeout(t);
+  }, [hash, active]);
 
   const crafts = P ? P.crafts : [];
   const shown = useMemo(() => {
@@ -25,7 +32,7 @@ export function RosterPage() {
     return profiles.filter((p) =>
       (!active || p.pillars.includes(active)) &&
       (!craft || p.crafts.includes(craft)) &&
-      (!qq || `${p.name} ${p.headline} ${p.crafts.join(' ')} ${p.where}`.toLowerCase().includes(qq)));
+      (!qq || `${p.name} ${p.headline} ${p.crafts.join(' ')} ${p.where} ${p.land?.place || ''} ${p.land?.region || ''}`.toLowerCase().includes(qq)));
   }, [profiles, active, craft, q]);
 
   return (
@@ -33,7 +40,7 @@ export function RosterPage() {
       <section className="relative overflow-hidden border-b border-white/5">
         <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 20% 0%, ${tint(color, 0.22)}, transparent 45%)` }} />
         <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 md:pt-20">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color }}>{P ? P.roster_title : 'Arts, Tech and Health'}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color }}>{P ? P.roster_title : 'Arts, Tech, Health and The Land'}</p>
           <h1 className="mt-3 text-5xl font-semibold tracking-tight text-white md:text-6xl">{P ? `${P.name} roster` : 'The Collective'}</h1>
           <p className="mt-4 max-w-2xl text-lg text-stone-300">{P ? P.line : 'Everyone in Greenfire who chose to be seen. Open a card to see their work and how to reach them.'}</p>
 
@@ -41,7 +48,7 @@ export function RosterPage() {
             <Link to="/collective" onClick={() => setCraft('')} className="rounded-full px-4 py-2 text-sm font-semibold transition-colors" style={!active ? { background: 'white', color: '#0a0a0a' } : { color: '#d6d3d1', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.15)' }}>
               Everyone
             </Link>
-            {PILLARS.map((p) => (
+            {GROUPS.map((p) => (
               <Link key={p.id} to={`/collective/${p.id}`} onClick={() => setCraft('')} className="rounded-full px-4 py-2 text-sm font-semibold transition-colors" style={active === p.id ? { background: p.color, color: '#0a0a0a' } : { color: p.color, boxShadow: `inset 0 0 0 1px ${tint(p.color, 0.4)}` }}>
                 {p.name}
               </Link>
@@ -51,7 +58,7 @@ export function RosterPage() {
           <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center">
             <label className="relative block md:w-72">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search names and crafts" className="w-full rounded-xl border border-white/10 bg-neutral-950 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-stone-600 focus:border-white/30 focus:outline-none" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={active === 'land' ? 'Search names, places and regions' : 'Search names and crafts'} className="w-full rounded-xl border border-white/10 bg-neutral-950 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-stone-600 focus:border-white/30 focus:outline-none" />
             </label>
             {crafts.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
@@ -103,8 +110,8 @@ export function GuildJoinPage() {
       <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 15% 0%, ${tint(PILLARS[0].color, 0.12)}, transparent 40%), radial-gradient(circle at 85% 0%, ${tint(PILLARS[1].color, 0.1)}, transparent 40%)` }} />
       <div className="relative mx-auto max-w-7xl">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400/80">The Greenfire Collective</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white md:text-6xl">Join artists, builders and healers.</h1>
-        <p className="mt-4 max-w-2xl text-lg text-stone-300">Free. Four short steps. Pick your pillar, show what you do, and choose to be seen or stay private.</p>
+        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white md:text-6xl">Join artists, builders, healers and land stewards.</h1>
+        <p className="mt-4 max-w-2xl text-lg text-stone-300">Free. Four short steps. Pick Arts, Tech, Health or The Land, show what you do, and choose to be seen or stay private.</p>
         <div className="mt-10"><JoinWizard /></div>
       </div>
     </section>
