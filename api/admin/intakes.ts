@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleOptions, requireAdmin } from '../_lib/auth.js';
-import { readIntakes, readSettings, writeSettings, readPending, setRosterShown } from '../_lib/storage.js';
+import { readIntakes, readSettings, writeSettings, readPending, setRosterShown, dismissProfile } from '../_lib/storage.js';
 
 /* Every onboarding form filled in at /onboard and /activate, for the Greenfire operator. Behind the admin password.
    POST sets the onboarding settings (the Beginners Kit link on /activate). It lives here, not in its own file,
@@ -15,9 +15,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
   if (req.method === 'POST') {
     const b = (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {}) as Record<string, unknown>;
-    /* The Collective roster: { roster_id, show: true|false } approves or hides one public profile. */
+    /* The Collective roster: { roster_id, show: true|false } approves or hides one public profile; { roster_id, dismiss: true } drops it for good. */
     if (b.roster_id) {
       try {
+        if (b.dismiss === true) {
+          await dismissProfile(String(b.roster_id));
+          return res.status(200).json({ ok: true });
+        }
         const roster = await setRosterShown(String(b.roster_id), b.show === true);
         return res.status(200).json({ ok: true, live: roster.length });
       } catch (e) {

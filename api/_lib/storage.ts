@@ -184,6 +184,13 @@ export async function readPending(limit = 500): Promise<(PublicProfile & { live:
   return out;
 }
 
+/** Dismiss a profile for good (spam, a test): off the roster and out of the waiting list. */
+export async function dismissProfile(id: string): Promise<void> {
+  if (!/^[a-z0-9-]{1,60}$/.test(id)) throw new Error('No profile with that id.');
+  await setRosterShown(id, false);
+  await r2Put(`${PENDING_PREFIX}${id}.json`, 'null', 'application/json');
+}
+
 /** Approve (show) or hide one profile. Approving an edited profile replaces the old copy. */
 export async function setRosterShown(id: string, show: boolean): Promise<PublicProfile[]> {
   const roster = (await readRoster()).filter((p) => p.id !== id);
