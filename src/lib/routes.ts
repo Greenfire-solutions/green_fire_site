@@ -4,6 +4,12 @@ export const ROUTES = {
   /** The original home page (council, Elders, the Creator Commons model), kept whole. */
   vision: '/vision',
   join: '/join',
+  collective: '/collective',
+  arts: '/collective/arts',
+  techRoster: '/collective/tech',
+  health: '/collective/health',
+  /** The AI-first home of 2026-11-18, kept whole. */
+  hire: '/hire',
   howItWorks: '/how-it-works',
   offerings: '/offerings',
   tech: '/tech',
@@ -70,21 +76,23 @@ export const PRIMARY_NAV = [
 export type NavItem = { path: string; label: string; note?: string };
 export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   {
-    label: 'AI Services',
+    label: 'Collective',
     items: [
-      { path: ROUTES.start, label: 'AI built for you', note: 'Learn It, Build It, Build It Together' },
-      { path: ROUTES.offerings, label: 'All offerings', note: 'Media, studio, events and workshops' },
-      { path: ROUTES.games, label: 'Kids Game Lab', note: 'Kids make their own games with AI' },
-      { path: ROUTES.contact, label: 'Contact', note: 'Ask a question first' },
+      { path: ROUTES.arts, label: 'Arts', note: 'Artists, performers and musicians' },
+      { path: ROUTES.techRoster, label: 'Tech', note: 'Builders, coders and AI makers' },
+      { path: ROUTES.health, label: 'Health', note: 'Healers, guides and growers' },
+      { path: ROUTES.collective, label: 'Everyone', note: 'The whole roster' },
+      { path: ROUTES.join, label: 'Join the Collective', note: 'Free, four short steps' },
     ],
   },
   {
-    label: 'Collective',
+    label: 'AI Services',
     items: [
-      { path: ROUTES.join, label: 'Join the Collective', note: 'Free to join, Builder membership' },
-      { path: ROUTES.getInvolved, label: 'Get Involved', note: 'Bring a need, offer a skill, partner' },
-      { path: ROUTES.howItWorks, label: 'How It Works', note: 'How projects move from need to built' },
-      { path: ROUTES.openSource, label: 'Open Source', note: 'Data, consent and the Creator Commons' },
+      { path: ROUTES.start, label: 'AI built for you', note: 'Learn It, Build It, Build It Together' },
+      { path: ROUTES.hire, label: 'How we work with AI', note: 'Agents, dashboards, your tools hooked up' },
+      { path: ROUTES.offerings, label: 'All offerings', note: 'Media, studio, events and workshops' },
+      { path: ROUTES.games, label: 'Kids Game Lab', note: 'Kids make their own games with AI' },
+      { path: ROUTES.contact, label: 'Contact', note: 'Ask a question first' },
     ],
   },
   {
@@ -101,6 +109,9 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'About',
     items: [
       { path: ROUTES.vision, label: 'The Green Fire Vision', note: 'Council, Elders and the innovation center' },
+      { path: ROUTES.getInvolved, label: 'Get Involved', note: 'Bring a need, offer a skill, partner' },
+      { path: ROUTES.howItWorks, label: 'How It Works', note: 'How projects move from need to built' },
+      { path: ROUTES.openSource, label: 'Open Source', note: 'Data, consent and the Creator Commons' },
       { path: ROUTES.pilotRoadmap, label: 'Pilot Roadmap', note: 'Goals for the first year' },
       { path: ROUTES.invest, label: 'Funders and Partners', note: 'Land, campuses and backing' },
     ],
@@ -109,6 +120,7 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
 
 export const FOOTER_NAV = [
   { path: ROUTES.join, label: 'Join the Collective' },
+  { path: ROUTES.collective, label: 'The Collective roster' },
   { path: ROUTES.start, label: 'AI Services' },
   { path: ROUTES.vision, label: 'The Green Fire Vision' },
   { path: ROUTES.howItWorks, label: 'About' },

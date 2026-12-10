@@ -4,7 +4,9 @@ import { ContentProvider } from './context/ContentContext';
 import { ContactProvider } from './components/ContactProvider';
 import { SiteLayout } from './components/layout/SiteLayout';
 import { HomePage } from './pages/HomePage';
-import { CollectiveHomePage, JoinPage } from './pages/CollectiveHomePage';
+import { CollectiveHomePage } from './pages/CollectiveHomePage';
+import { GuildHomePage } from './pages/GuildHomePage';
+import { RosterPage, GuildJoinPage } from './pages/RosterPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { OfferingsPage } from './pages/OfferingsPage';
 import { OpenSourcePage } from './pages/OpenSourcePage';
@@ -67,11 +69,14 @@ function PublicSite() {
       <ContactProvider>
         <SiteLayout>
           <Routes>
-            <Route path="/" element={<CollectiveHomePage />} />
+            <Route path="/" element={<GuildHomePage />} />
+            {/* The AI-first home of 2026-11-18, kept whole. */}
+            <Route path="/hire" element={<CollectiveHomePage />} />
             {/* The original home page, kept whole since the 2026-11-18 Collective redesign. */}
             <Route path="/vision" element={<HomePage />} />
-            <Route path="/join" element={<JoinPage />} />
-            <Route path="/collective" element={<Navigate to="/join" replace />} />
+            <Route path="/join" element={<GuildJoinPage />} />
+            <Route path="/collective" element={<RosterPage />} />
+            <Route path="/collective/:pillar" element={<RosterPage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/offerings" element={<OfferingsPage />} />
             <Route path="/offerings/packages" element={<PackagesPage />} />

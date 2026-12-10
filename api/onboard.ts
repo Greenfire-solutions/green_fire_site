@@ -9,6 +9,7 @@ import { notify, mailTo } from './_lib/notify.js';
 import * as sched from './_lib/schedule.js';
 import { READINESS, READINESS_QUESTIONS, type RQ } from './_lib/readinessQuestions.js';
 import { shows, analyse, type Given } from './_lib/readiness.js';
+import { joinCollective, rosterJson } from './_lib/collective.js';
 
 /* /onboard : the onboarding form. Jordan copies the link from the Clients tab
    of the Greenfire operator (or Pip sends it in a welcome) and the person
@@ -59,6 +60,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const r = await sched.slots(Number(req.query.length) || 30);
     return res.status(r.ok ? 200 : 503).json(r.ok ? { ok: true, length: r.length, slots: r.slots } : { ok: false });
   }
+  /* The Collective's approved public profiles, for /collective (api/_lib/collective.ts). */
+  if (req.method === 'GET' && req.query.form === 'roster') return rosterJson(res);
   if (req.method === 'GET' || req.method === 'HEAD') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     if (req.query.form === 'activation') {
@@ -84,6 +87,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (line(b.website_hp, 200)) return res.status(200).json({ ok: true });
   if (b.form === 'readiness') return readiness(b, res);
   if (b.form === 'schedule') return schedule(b, res);
+  if (b.form === 'collective') return joinCollective(b, res);
 
   const name = line(b.name, 120);
   const email = line(b.email, 160).toLowerCase();

@@ -127,3 +127,71 @@ export async function writeSettings(next: OnboardSettings): Promise<OnboardSetti
 const AUDIENCE_PREFIX = 'audience/';
 export const writeAudience = (rec: Record<string, unknown>) => writeSealed(AUDIENCE_PREFIX, rec);
 export const readAudience = (limit = 5000) => readSealed(AUDIENCE_PREFIX, limit);
+
+/* ---------------------------------------------------------- collective
+   The Greenfire Collective roster (2026-12-10). A member who ticks "show me
+   on the roster" gets a public profile, written as plain JSON (only what they
+   chose to show, never their email) under collective/pending/. Nothing is on
+   the site until Jordan approves it from the operator: approving copies the
+   profile into collective/roster.json, the one file /api/onboard?form=roster
+   serves. Hiding takes it back out. Their private answers stay sealed in
+   intakes/ like every other form. */
+export type PublicProfile = {
+  id: string; name: string; pillars: string[]; crafts: string[]; headline: string; bio: string;
+  where: string; links: { label: string; url: string }[]; photo: string; at: string; offer?: string;
+};
+const ROSTER_KEY = 'collective/roster.json';
+const PENDING_PREFIX = 'collective/pending/';
+
+export async function readRoster(): Promise<PublicProfile[]> {
+  try {
+    const t = await r2GetText(ROSTER_KEY);
+    const j = t ? JSON.parse(t) : null;
+    return Array.isArray(j?.profiles) ? (j.profiles as PublicProfile[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeRoster(profiles: PublicProfile[]): Promise<void> {
+  await r2Put(ROSTER_KEY, JSON.stringify({ updated_at: new Date().toISOString(), profiles }), 'application/json');
+}
+
+export async function writePendingProfile(p: PublicProfile): Promise<void> {
+  if (!r2Configured()) throw new Error('File storage is not configured.');
+  await r2Put(`${PENDING_PREFIX}${p.id}.json`, JSON.stringify(p), 'application/json');
+}
+
+export async function savePhoto(id: string, bytes: Buffer, type: string): Promise<string> {
+  const ext = type === 'image/png' ? 'png' : type === 'image/webp' ? 'webp' : 'jpg';
+  return r2Put(`collective/photos/${id}.${ext}`, bytes, type, 31536000);
+}
+
+/** Everything waiting or shown, for the operator: each pending profile with whether it is live. */
+export async function readPending(limit = 500): Promise<(PublicProfile & { live: boolean })[]> {
+  if (!r2Configured()) return [];
+  const live = new Set((await readRoster()).map((p) => p.id));
+  const files = (await r2List(PENDING_PREFIX, limit)).sort((a, b) => (a.key < b.key ? 1 : -1));
+  const out: (PublicProfile & { live: boolean })[] = [];
+  for (const f of files) {
+    try {
+      const p = JSON.parse((await r2GetText(f.key)) || 'null') as PublicProfile | null;
+      if (p?.id) out.push({ ...p, live: live.has(p.id) });
+    } catch {
+      /* skip one bad file, keep the rest */
+    }
+  }
+  return out;
+}
+
+/** Approve (show) or hide one profile. Approving an edited profile replaces the old copy. */
+export async function setRosterShown(id: string, show: boolean): Promise<PublicProfile[]> {
+  const roster = (await readRoster()).filter((p) => p.id !== id);
+  if (show) {
+    const t = await r2GetText(`${PENDING_PREFIX}${id}.json`);
+    if (!t) throw new Error('No profile with that id.');
+    roster.unshift(JSON.parse(t) as PublicProfile);
+  }
+  await writeRoster(roster);
+  return roster;
+}

@@ -66,19 +66,19 @@
   ],
   "routes": {
     "/": {
-      "title": "Greenfire Collective: Advanced AI Setup, Builders, Artists and Land Stewards",
-      "description": "Greenfire is a collective of builders, artists and land stewards. Jordan builds advanced AI systems and hooks them into your business, and anyone can join the collective free.",
-      "h1": "Builders, artists and land stewards, building with AI",
+      "title": "Greenfire: Arts, Tech and Health Collective, Incubator and Artisan Guild",
+      "description": "Greenfire is a collective of artists, builders and healers in three pillars, Arts, Tech and Health, meeting on the land for retreats, hackathons and shows. Join free and get seen on the roster.",
+      "h1": "Arts, Tech and Health, on one land",
       "about": [
-        "The Greenfire Collective brings together people who build software and AI, people who make music, film and games, and people who care for land: farms, gardens and land projects.",
-        "Greenfire builds advanced AI systems on your own computer: agents, dashboards and your email, calendar, site and tools hooked up and working together. Three ways to work together: Learn It, Build It, and Build It Together.",
-        "We build solarpunk technology that runs today: BioRegional OS, an open source operating system for a bioregional commons; Civil X, task and proof of work software for eco villages and land projects; interactive 3D maps for land and fundraising; and AI dashboards for artists, small businesses and communities."
+        "Greenfire is an incubator and artisan guild. Members join one or more pillars: Arts (music, performance, painting, film, animation, dance, games, social media and photography), Tech (AI, digital twins, software, hackathons, video games) and Health (retreats, yoga and movement, nutrition, meditation, breathwork, gardens, sauna and cold plunge).",
+        "The Land is where the pillars meet: the collective, incubators, retreats and hackathons.",
+        "Members can be seen on the public roster or stay private. Greenfire also builds advanced AI systems for businesses: Learn It, Build It, and Build It Together."
       ]
     },
     "/join": {
-      "title": "Join the Greenfire Collective | Builders, Artists and Land Stewards",
-      "description": "Join the Greenfire Collective free: builders, artists and land stewards making real things with AI. Or become a Builder member for weekly tools and help.",
-      "h1": "Join the Greenfire Collective"
+      "title": "Join the Greenfire Collective | Arts, Tech and Health",
+      "description": "Join Greenfire free: artists, builders and healers. Pick your pillar, show what you do, and choose to be seen on the roster or stay private.",
+      "h1": "Join artists, builders and healers"
     },
     "/vision": {
       "title": "The Green Fire Vision: Council, Creativity and Community Solutions",
@@ -189,6 +189,36 @@
         "The Greenfire Game Creator Lab is a small live online class for kids 11 to 15. Over six weeks and twelve sessions they learn game design, characters, worldbuilding and level design, keep their own Game Bible, model their hero and props in Blender, and build a finished, playable 3D game in Unity.",
         "AI is taught as a helper, not a shortcut: kids design first, then learn to ask AI for ideas and code help on the teacher's screen and check every answer. Eight kids per cohort, taught by Jordan Larsen. A free printable Game Bible is at greenfire.earth/game-lab/game-bible.html."
       ]
+    },
+    "/hire": {
+      "title": "Greenfire Collective: Advanced AI Setup, Builders, Artists and Land Stewards",
+      "description": "Greenfire is a collective of builders, artists and land stewards. Jordan builds advanced AI systems and hooks them into your business, and anyone can join the collective free.",
+      "h1": "Builders, artists and land stewards, building with AI",
+      "about": [
+        "The Greenfire Collective brings together people who build software and AI, people who make music, film and games, and people who care for land: farms, gardens and land projects.",
+        "Greenfire builds advanced AI systems on your own computer: agents, dashboards and your email, calendar, site and tools hooked up and working together. Three ways to work together: Learn It, Build It, and Build It Together.",
+        "We build solarpunk technology that runs today: BioRegional OS, an open source operating system for a bioregional commons; Civil X, task and proof of work software for eco villages and land projects; interactive 3D maps for land and fundraising; and AI dashboards for artists, small businesses and communities."
+      ]
+    },
+    "/collective": {
+      "title": "The Greenfire Collective roster | Arts, Tech and Health",
+      "description": "Meet the Greenfire Collective: artists, performers and musicians, builders and AI makers, healers, guides and growers.",
+      "h1": "The Collective"
+    },
+    "/collective/arts": {
+      "title": "Arts roster | Greenfire Collective",
+      "description": "Artists, performers and musicians in the Greenfire Collective. Open a profile to see their work and reach them.",
+      "h1": "Arts roster"
+    },
+    "/collective/tech": {
+      "title": "Tech roster | Greenfire Collective",
+      "description": "Builders, coders and AI makers in the Greenfire Collective. Open a profile to see their work and reach them.",
+      "h1": "Tech roster"
+    },
+    "/collective/health": {
+      "title": "Health roster | Greenfire Collective",
+      "description": "Healers, guides and growers in the Greenfire Collective. Open a profile to see their work and reach them.",
+      "h1": "Health roster"
     }
   },
   "noindex": [

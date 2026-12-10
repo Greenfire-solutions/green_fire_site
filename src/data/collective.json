@@ -1,0 +1,140 @@
+{
+  "_comment": "The one home for the Greenfire Collective's shape (Jordan's sketch, 2026-12-10): three pillars (Arts, Tech, Health) meeting on The Land at the centre. Media (film, social media, photography) is part of Arts since 2026-12-10, Jordan's call. The site's pages, the join form and the server's checks (api/onboard.ts) all read this file, so a craft added here shows up everywhere at once. `founders` are real people shown on the roster before anyone signs up; members who choose to be public come from the server after Jordan approves them.",
+  "name": "Greenfire",
+  "kicker": "Incubator and Artisan Guild",
+  "tagline": "Expand the human. Tune the tech.",
+  "pillars": [
+    {
+      "id": "arts",
+      "name": "Arts",
+      "color": "#E8913A",
+      "line": "Musicians, performers, painters, filmmakers, animators, dancers, game makers and media makers.",
+      "roster_title": "Artists, performers, musicians and media",
+      "crafts": [
+        "Music and studio",
+        "Performance",
+        "Shows and tours",
+        "Painting",
+        "Digital art",
+        "Tattoos",
+        "Film and movies",
+        "Documentaries",
+        "Animation and 3D",
+        "Dance",
+        "Games",
+        "Social media",
+        "Photography",
+        "Writing",
+        "Kids' arts"
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "Tech",
+      "color": "#8CC63F",
+      "line": "AI builders, software makers, digital twin and game developers, hackers who build for good.",
+      "roster_title": "Builders, coders and AI makers",
+      "crafts": [
+        "AI and agents",
+        "Digital twins",
+        "Automated backends",
+        "Software",
+        "Hackathons",
+        "Video games",
+        "3D worlds",
+        "Hardware and maker"
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "color": "#5CC8B4",
+      "line": "Yoga and movement teachers, breathworkers, meditation guides, growers and cooks of real food.",
+      "roster_title": "Healers, guides and growers",
+      "crafts": [
+        "Retreats and events",
+        "Yoga and movement",
+        "Nutrition and organic food",
+        "Meditation",
+        "Breathwork",
+        "Gardens and the land",
+        "Sauna and cold plunge",
+        "Bodywork"
+      ]
+    }
+  ],
+  "land": {
+    "id": "land",
+    "name": "The Land",
+    "color": "#4FA3C7",
+    "line": "Where the three meet: the collective, incubators, retreats and hackathons, on real land.",
+    "gatherings": [
+      {
+        "name": "Retreats",
+        "line": "Days on the land for health, art and learning, with sauna, cold plunge, garden food and good people.",
+        "pillars": [
+          "health",
+          "arts"
+        ]
+      },
+      {
+        "name": "Hackathons",
+        "line": "Build sprints where tech people and artists make real tools for land projects and each other.",
+        "pillars": [
+          "tech",
+          "arts"
+        ]
+      },
+      {
+        "name": "Incubator",
+        "line": "Projects get mentors, AI tools, a team and a stage. We help members turn what they make into a living.",
+        "pillars": [
+          "arts",
+          "tech",
+          "health"
+        ]
+      },
+      {
+        "name": "Shows and events",
+        "line": "Music, performance and art nights that pull the community together and pay the artists.",
+        "pillars": [
+          "arts"
+        ]
+      }
+    ]
+  },
+  "founders": [
+    {
+      "id": "jordan-larsen",
+      "name": "Jordan Larsen",
+      "role": "Founder",
+      "pillars": [
+        "arts",
+        "tech"
+      ],
+      "crafts": [
+        "Music and studio",
+        "Performance",
+        "Shows and tours",
+        "AI and agents",
+        "Software",
+        "Digital twins",
+        "Video games"
+      ],
+      "headline": "Musician, performer and AI builder.",
+      "bio": "I started Greenfire to bring artists, builders and healers onto the same land. I make music and shows with The Great Medicine Show, and I build AI systems, apps and 3D worlds for people and land projects.",
+      "where": "United States",
+      "photo": "/blog/photos/jordan-dj-set-red-brick.jpg",
+      "links": [
+        {
+          "label": "AI services",
+          "url": "/start"
+        },
+        {
+          "label": "The Great Medicine Show",
+          "url": "https://thegreatmedicineshow.com"
+        }
+      ]
+    }
+  ]
+}

@@ -117,7 +117,7 @@
   ],
   "functions": {
     "api/onboard.ts": {
-      "includeFiles": "src/data/startOffers.json"
+      "includeFiles": "src/data/{startOffers,collective}.json"
     },
     "api/store.ts": {
       "includeFiles": "private/launch/**"
