@@ -401,6 +401,42 @@ export function RootsignalPage() {
         </div>
       </section>
 
+      {/* ----------------------------------------------- the first level */}
+      <section id="level" className="scroll-mt-20 relative overflow-hidden px-4 py-20 sm:px-6">
+        <div className="rs-dusk absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="grid gap-8 lg:grid-cols-5 lg:items-end">
+            <div className="lg:col-span-3">
+              <Kicker text={d.level.kicker} />
+              <H2>{d.level.title}</H2>
+              <p className="mt-4 max-w-2xl text-[#efe6d2]/80">{d.level.intro}</p>
+            </div>
+            <blockquote className="rs-frame relative p-6 lg:col-span-2">
+              <p className="rs-serif text-xl italic leading-snug text-[#f4e7c8]">&ldquo;{d.level.quote.text}&rdquo;</p>
+              <footer className="mt-3 text-[11px] uppercase tracking-[0.22em] text-[#7fbf6a]">{d.level.quote.who}</footer>
+            </blockquote>
+          </div>
+          <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {d.level.steps.map((s, k) => {
+              const t = k / (d.level.steps.length - 1);
+              return (
+                <li key={s.title} className={`rs-frame relative flex flex-col p-3 ${k === d.level.steps.length - 1 ? 'lg:col-span-2' : ''}`}>
+                  {s.img && <img src={s.img} alt={s.alt} loading="lazy" className={`w-full rounded-xl object-cover ${k === d.level.steps.length - 1 ? 'aspect-[16/9] lg:aspect-[32/9]' : 'aspect-[16/9]'}`} />}
+                  <div className="px-2 pb-2">
+                  <div className="mt-4 flex items-center gap-3">
+                    <span className="rs-sun h-3.5 w-3.5 shrink-0 rounded-full" style={{ ['--t' as string]: t }} aria-hidden="true" />
+                    <p className="rs-display text-[11px] uppercase tracking-[0.22em] text-[#efe6d2]/60">{k + 1}. {s.time}</p>
+                  </div>
+                  <h3 className="rs-serif mt-3 text-2xl font-semibold text-[#f4e7c8]">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#efe6d2]/75">{s.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
       {/* ----------------------------------------------------------- build */}
       <section id="build" className="scroll-mt-20 border-y border-[#f0c26a]/10 bg-[#102118] px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-6xl">

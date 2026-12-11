@@ -91,6 +91,19 @@
 /* Vital Flux bar */
 .rs-flux { background: linear-gradient(90deg, #3d8f4f, #7fbf6a 40%, #f0c26a 80%, #fff3c9); box-shadow: 0 0 18px rgba(127, 191, 106, 0.6); }
 
+/* "One evening in Greenhaven": the sky goes from golden hour to night down
+   the section, and each step's sun dot sinks from gold to a cool lantern blue
+   (--t runs 0 at golden hour to 1 at nightfall). */
+.rs-dusk {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(240, 194, 106, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(232, 145, 63, 0.08) 0%, rgba(200, 87, 46, 0.07) 45%, rgba(40, 52, 96, 0.22) 100%);
+}
+.rs-sun {
+  background: color-mix(in srgb, #8fb9c9 calc(var(--t) * 100%), #f6d48a);
+  box-shadow: 0 0 14px color-mix(in srgb, #8fb9c9 calc(var(--t) * 100%), #e8913f);
+}
+
 .rs-dropcap::first-letter {
   float: left;
   font-family: 'Marcellus SC', Georgia, serif;

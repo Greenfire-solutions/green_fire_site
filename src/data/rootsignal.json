@@ -3,7 +3,7 @@
   "title": "ROOTSIGNAL",
   "tagline": "Heal the land. Break the machines.",
   "pitch": "A solarpunk action RPG. Wear living technology that grows stronger as the land heals, move through a fight like a wave, and tear the machines of occupation apart.",
-  "status": "In development by Greenfire. Early build, first playtests now.",
+  "status": "In development by Greenfire. The first level is playable, and the first playtests are starting.",
   "story": {
     "kicker": "The story",
     "title": "Five generations after the Hard Seasons",
@@ -80,6 +80,21 @@
       { "icon": "glider", "name": "Solar Glider", "kind": "Traversal", "text": "Leaf wings that unfold in the air. Up to twenty seconds of flight on sunlight." }
     ]
   },
+  "level": {
+    "kicker": "The first level",
+    "title": "One evening in Greenhaven",
+    "intro": "The playable build is one full evening in one village, from golden hour to nightfall. No loading screens. What you learn in the afternoon, you need when the sun goes down.",
+    "quote": { "text": "Sit, Rook. Tam wants us eating in shifts with somebody on watch. I say Greenhaven eats together.", "who": "Elias Vale" },
+    "steps": [
+      { "time": "Golden hour", "title": "Come home", "img": "/rootsignal/lvl-1-boardwalk.jpg", "alt": "Rook on the plank boardwalk into Greenhaven", "text": "Walk in over the river on the plank boardwalk, past the Glowcap lanterns, the sun towers and the long tables being set for dinner." },
+      { "time": "Late afternoon", "title": "Race Nadi over the roofs", "img": "/rootsignal/lvl-2-glider.jpg", "alt": "Rook on the solar glider over the village", "text": "Nadi bets you can't keep up. Swing from the vine masts, run the living roofs and open the solar glider to beat her across the village." },
+      { "time": "Before dinner", "title": "Learn from the land", "img": "/rootsignal/lvl-3-elias.jpg", "alt": "Elias Vale on the terraces", "text": "Tam takes you to Elias on the terraces. Find five plants already growing in the village, press B to take a sample, and the Bio-Weave learns something new from each one." },
+      { "time": "Sunset", "title": "Practice", "img": "/rootsignal/lvl-4-terrace.jpg", "alt": "The water wheel under the terraces", "text": "Three trellis masts and an old scrapped machine at the end of the terrace. Pull, swing, punch. Find out what speed does to a hit." },
+      { "time": "Dinner", "title": "The quiet beat", "img": "/rootsignal/lvl-5-drone.jpg", "alt": "A drone over the long tables", "text": "Sit down at the long tables with everyone. Then the drones come up the river." },
+      { "time": "Dusk", "title": "Defend the seed library", "img": "/rootsignal/lvl-6-hall.jpg", "alt": "The Commons Hall and the tables under the solar sails", "text": "Bastion lands on the plaza in three waves. The villagers shelter in the Commons Hall while you hold the line, and the Iron Harvester walks straight through the dinner tables." },
+      { "time": "Nightfall", "title": "Greenhaven eats together", "img": "/rootsignal/lvl-7-meal.jpg", "alt": "Villagers at the long tables", "text": "When the last machine is scrap, the doors open and the village walks back out to the tables." }
+    ]
+  },
   "atlas": {
     "kicker": "The Living Atlas",
     "title": "Every species is real",
@@ -101,8 +116,8 @@
   },
   "gallery": {
     "kicker": "From the build",
-    "title": "Greenhaven Commons at golden hour",
-    "note": "Real screenshots from the current early build. Placeholder models and all.",
+    "title": "Greenhaven Commons, golden hour to nightfall",
+    "note": "Real screenshots from the current build. Not every model is final yet.",
     "reel": { "src": "/rootsignal/reel.mp4", "poster": "/rootsignal/reel-poster.jpg", "caption": "Breaker Yard and the Iron Harvester, filmed in engine" },
     "shots": [
       { "src": "/rootsignal/shot-commons.jpg", "alt": "Greenhaven Commons with living towers at golden hour" },
@@ -124,9 +139,9 @@
     "kicker": "Devlog",
     "title": "Where the build is",
     "columns": [
-      { "label": "Playable now", "tone": "done", "items": ["Breaker Yard: three waves of drones and machines", "The Iron Harvester boss, four phases, two ways to win", "Greenhaven Commons at golden hour", "The orchard at dusk with voiced talk scenes", "Tendril swinging, air combos and the solar glider", "The Living Atlas with 12 real species", "Saving"] },
-      { "label": "Building", "tone": "now", "items": ["First outside playtests", "Mouse controls and combat feel", "Performance on older machines", "Hero buildings and villagers"] },
-      { "label": "Next", "tone": "next", "items": ["The farm mystery", "The channel", "Sound and music", "Windows build", "Play in the browser"] }
+      { "label": "Playable now", "tone": "done", "items": ["One full evening in Greenhaven Commons, golden hour to nightfall", "The roof race with Nadi", "Plant sampling with Elias on the terraces", "Three waves on the plaza and the Iron Harvester, four phases", "Tendril swinging, air combos and the solar glider", "Every line voiced, music by The Great Medicine Show", "Villagers who shelter, then come back to the tables", "The Living Atlas with 12 real species", "Breaker Yard training arena", "Saving"] },
+      { "label": "Building", "tone": "now", "items": ["First outside playtests", "Mouse controls and combat feel", "A smoother frame rate on more machines", "Cutscene camera work", "The last character looks"] },
+      { "label": "Next", "tone": "next", "items": ["Elias's farm and what is under the soil", "More of the Alder Watershed", "Windows build", "Steam page", "Play in the browser"] }
     ]
   },
   "community": {
