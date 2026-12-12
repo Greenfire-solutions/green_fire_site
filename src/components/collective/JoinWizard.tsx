@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, ImagePlus, Lock, Sparkles, Trees } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Copy, Download, Eye, EyeOff, Gift, ImagePlus, Lock, Sparkles, Trees } from 'lucide-react';
 import { GROUPS, LAND, colorOf, tint, type GroupId, type Profile } from '../../lib/collective';
 import { inputClass, textareaClass } from '../ui';
 import { ProfileCard } from './Profile';
@@ -33,6 +33,7 @@ type State = {
   name: string; email: string; city: string; state: string; country: string;
   make: string; need: string; give: string[];
   public: boolean | null;
+  monthly: boolean;
   display_name: string; headline: string; bio: string;
   links: { label: string; url: string }[];
   photo: string;
@@ -40,7 +41,7 @@ type State = {
 
 const EMPTY: State = {
   pillars: [], land: { place: '', region: '', size: '', hosts: [], about: '' }, business: false, crafts: [], name: '', email: '', city: '', state: '', country: '',
-  make: '', need: '', give: [], public: null, display_name: '', headline: '', bio: '',
+  make: '', need: '', give: [], public: null, monthly: false, display_name: '', headline: '', bio: '',
   links: [{ label: 'Website', url: '' }, { label: 'Instagram', url: '' }, { label: 'Music or portfolio', url: '' }],
   photo: '',
 };
@@ -78,7 +79,8 @@ export function JoinWizard({ startPillar }: { startPillar?: GroupId }) {
   const [step, setStep] = useState(0);
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
-  const [done, setDone] = useState<null | { public: boolean }>(null);
+  const [done, setDone] = useState<null | { public: boolean; monthly: boolean; gift: { app: string; title: string; key: string } | null }>(null);
+  const [copied, setCopied] = useState(false);
 
   /* Only what the person actually did is remembered: opening a roster page
      must not save that page's pillar as if they had picked it. */
@@ -150,7 +152,7 @@ export function JoinWizard({ startPillar }: { startPillar?: GroupId }) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || 'That did not go through.');
       localStorage.removeItem(KEY);
-      setDone({ public: !!s.public });
+      setDone({ public: !!s.public, monthly: !!j.monthly, gift: j.gift && j.gift.key ? j.gift : null });
     } catch (err) {
       setError(`${(err as Error).message} Please try again, or email civilizationexplorer@gmail.com.`);
     } finally {
@@ -171,6 +173,27 @@ export function JoinWizard({ startPillar }: { startPillar?: GroupId }) {
             : 'You are in, and private. Only the Greenfire team sees your details.'}
           {' '}You will hear about gatherings, retreats and tools for {shownPillars.map((p) => p.name).join(', ') || 'members'}.
         </p>
+        {done.gift && (
+          <div className="mt-8 rounded-2xl border border-emerald-400/40 bg-emerald-500/[0.07] p-6 text-left" data-gift>
+            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300"><Gift className="h-4 w-4" /> Your free app</p>
+            <p className="mt-2 text-xl font-semibold text-white">{done.gift.title}</p>
+            <p className="mt-1 text-sm text-stone-400">Picked for what you told us you do. Your member key opens the download any time, on any computer. We also emailed it to you.</p>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <code className="rounded-xl border border-white/15 bg-black/40 px-4 py-2.5 font-mono text-base tracking-wider text-white" data-gift-key>{done.gift.key}</code>
+              <button
+                type="button"
+                onClick={() => { navigator.clipboard?.writeText(done.gift?.key || '').then(() => setCopied(true)).catch(() => undefined); }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2.5 text-sm font-semibold text-stone-300 hover:bg-white/5"
+              >
+                {copied ? <Check className="h-4 w-4 text-emerald-300" /> : <Copy className="h-4 w-4" />} {copied ? 'Copied' : 'Copy'}
+              </button>
+              <a href={`/store/account?s=${encodeURIComponent(done.gift.key)}`} className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-bold text-neutral-950 hover:bg-emerald-300">
+                <Download className="h-4 w-4" /> Get it now
+              </a>
+            </div>
+          </div>
+        )}
+        {done.monthly && <p className="mt-4 text-sm text-stone-400">Your first monthly free download is on its way next month.</p>}
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/collective" className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Meet the Collective</Link>
           <Link to="/store" className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Tools in the store</Link>
@@ -409,6 +432,13 @@ export function JoinWizard({ startPillar }: { startPillar?: GroupId }) {
                   <Lock className="mt-0.5 h-4 w-4 shrink-0" /> You can go public any time later. Just reply to the welcome email.
                 </p>
               )}
+              <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 hover:border-white/25" data-monthly>
+                <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-emerald-400" checked={s.monthly} onChange={(e) => set({ monthly: e.target.checked })} />
+                <span>
+                  <span className="block font-semibold text-white">Send me a free download every month</span>
+                  <span className="mt-1 block text-sm text-stone-400">Once a month Jordan sends one skill, agent or kit, free. Stop any time with one click.</span>
+                </span>
+              </label>
             </>
           )}
         </div>

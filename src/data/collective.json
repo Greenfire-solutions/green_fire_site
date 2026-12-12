@@ -133,6 +133,65 @@
       }
     ]
   },
+  "gifts": {
+    "_comment": "What a new member gets free when they join (Jordan, 2026-12-12): ONE main app that fits what they signed up for, unlocked with a member key shown on the done screen and emailed to them. The server walks the crafts they picked in order and takes the first app here that is ready in the store; a craft can list a second choice for when the first is not on the shelf yet. If no craft matches, the first group they picked decides, then `business`, then `fallback`. Change a line here and the next person who joins gets the new app.",
+    "by_craft": {
+      "Music and studio": "producer-operating-system",
+      "Performance": [
+        "orbit-performer-desk",
+        "headliner-dj-desk"
+      ],
+      "Shows and tours": "headliner-dj-desk",
+      "Dance": [
+        "orbit-performer-desk",
+        "content-wizard"
+      ],
+      "Film and movies": "content-wizard",
+      "Documentaries": "content-wizard",
+      "Social media": "content-wizard",
+      "Photography": "content-wizard",
+      "Animation and 3D": "artscape3d",
+      "Painting": "style-hunter",
+      "Digital art": "style-hunter",
+      "Tattoos": "style-hunter",
+      "Writing": "storyforge-odyssey",
+      "Kids' arts": "storyforge-odyssey",
+      "Games": "storyforge-odyssey",
+      "AI and agents": "the-grove",
+      "Software": "the-grove",
+      "Automated backends": "the-grove",
+      "Hackathons": "the-grove",
+      "Hardware and maker": "the-grove",
+      "Digital twins": "lotline-3d",
+      "3D worlds": "artscape3d",
+      "Video games": "storyforge-odyssey",
+      "Retreats and events": "sanctuary-os",
+      "Yoga and movement": "sanctuary-os",
+      "Meditation": "sanctuary-os",
+      "Breathwork": "sanctuary-os",
+      "Bodywork": "sanctuary-os",
+      "Sauna and cold plunge": "sanctuary-os",
+      "Nutrition and organic food": "sanctuary-os",
+      "Gardens and the land": "permascape-3d",
+      "Land to share": "civil-x",
+      "Land owner": "permascape-3d",
+      "Land steward or manager": "regen-planner",
+      "Retreat center": "sanctuary-os",
+      "Farm or homestead": "permascape-3d",
+      "Event venue": "festival-os",
+      "Permaculture and regenerative": "permascape-3d",
+      "Natural building": "groundwork",
+      "Water and soil": "regen-planner"
+    },
+    "by_group": {
+      "arts": "content-wizard",
+      "tech": "the-grove",
+      "health": "sanctuary-os",
+      "land": "permascape-3d"
+    },
+    "business": "greenfire-beginners-kit",
+    "fallback": "greenfire-beginners-kit"
+  },
   "founders": [
     {
       "id": "jordan-larsen",

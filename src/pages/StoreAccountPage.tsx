@@ -120,7 +120,7 @@ export function StoreAccountPage() {
         {!acct && !error && (
           <div className="mt-16 grid place-items-center text-stone-400">
             <Loader2 className="animate-spin" />
-            <p className="mt-3 text-sm">Checking your payment with Stripe...</p>
+            <p className="mt-3 text-sm">{/^gf-/i.test(s) ? 'Checking your member key...' : 'Checking your payment with Stripe...'}</p>
           </div>
         )}
 
@@ -131,6 +131,11 @@ export function StoreAccountPage() {
             <p className="mt-4 text-sm text-stone-300">
               Paid but lost the link? At the bottom of the <a href="/store/apps#pricing" className="text-emerald-300 underline">store page</a>, under Questions, enter the email you paid with and the links are sent again.
             </p>
+            <form action="/store/account" method="get" className="mt-6 flex flex-wrap items-center gap-2" data-key-form>
+              <label className="w-full text-sm text-stone-300" htmlFor="gf-member-key">Have a Collective member key?</label>
+              <input id="gf-member-key" name="s" placeholder="GF-XXXX-XXXX-XXXX" autoComplete="off" className="rounded-xl border border-white/15 bg-black/40 px-4 py-2.5 font-mono text-sm uppercase tracking-wider text-white placeholder:text-stone-600" />
+              <button type="submit" className="rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-bold text-neutral-950 hover:bg-emerald-300">Open my app</button>
+            </form>
           </div>
         )}
 

@@ -5,6 +5,7 @@ import { r2GetText, r2Put, r2PublicUrl, r2PresignPut, r2Configured, r2List, secr
 import { requireAdmin } from './_lib/auth.js';
 import { writeLead, writeAudience, readAudience } from './_lib/storage.js';
 import crypto from 'node:crypto';
+import { GIFT_KEY, normalKey, readGift } from './_lib/gift.js';
 
 /* THE WEEKLY NOTE'S DOORS (2026-11-08, operator audience.mjs and note.mjs).
    Three public actions and one for the operator:
@@ -96,6 +97,13 @@ async function stripe(path: string, init?: { method?: string; body?: URLSearchPa
    fresh each time. A Store plan's month is the subscription's own billing
    period, so the two picks reset on the day they pay, not on the 1st. */
 async function entitlement(sid: string) {
+  /* A Collective member key (api/_lib/gift.ts) is a purchase of one app,
+     already paid: the app that fits what they joined for. */
+  if (GIFT_KEY.test(normalKey(sid))) {
+    const g = await readGift(sid);
+    if (!g) throw Object.assign(new Error('That member key was not found. Check it against the email we sent you.'), { status: 400 });
+    return { kind: 'purchase' as const, email: null, paid: true, app: g.app };
+  }
   if (!SESSION.test(sid)) throw Object.assign(new Error('That link is not complete. Use the whole link from your email or the page you landed on.'), { status: 400 });
   const qs = new URLSearchParams();
   qs.append('expand[]', 'line_items.data.price.product');
