@@ -89,6 +89,13 @@
           "intent": "learn",
           "proof": "the merch designer and its rights gate",
           "status": "planned"
+        },
+        {
+          "slug": "art-tech-wellness",
+          "phrase": "ai and wellness for artists and healers",
+          "intent": "learn then buy",
+          "proof": "Jordan's own path: years of music for healing circles, sound bowls, fire shows and ceremonies as The Great Medicine Show, then building AI tools and teaching artists, healers and small teams to build with AI through Greenfire so the tech carries the busywork and gives people time back; he is starting to build high end retreats that bring art, AI and wellness together (no dates, places or prices yet, do not invent any)",
+          "status": "planned"
         }
       ]
     },
